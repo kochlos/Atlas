@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Atlas</title>
+  <link rel="stylesheet" href="./login.css">
+  <script src="./login.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <h1>Atlas</h1>
+    <form id="login">
+      <label for="token">Токен GitHub</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <label><input id="remember" type="checkbox"> Запомнить токен в этом браузере</label>
+      <button id="open" type="submit">Открыть ростер</button>
+    </form>
+    <p id="status" role="status"></p>
+  </main>
+  <button id="logout" type="button" hidden>Выйти</button>
+  <iframe id="roster" title="Ростер героев" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" hidden></iframe>
+</body>
+</html>
