@@ -13,7 +13,7 @@ let session = null;
 function isLayout(entries) {
   return Array.isArray(entries) && entries.length <= 500 && entries.every(entry =>
     Array.isArray(entry) && entry.length === 2 &&
-    typeof entry[0] === 'string' && /^unit_[a-z0-9_]{1,100}$/.test(entry[0]) &&
+    typeof entry[0] === 'string' && /^(?:unit_[a-z0-9_]{1,100}|design:[^\x00-\x1f\x7f]{1,200})$/u.test(entry[0]) &&
     layoutRarities.has(entry[1])
   ) && new Set(entries.map(([id]) => id)).size === entries.length;
 }
@@ -57,7 +57,11 @@ async function loadLayout(active) {
 }
 
 async function saveLayout(active, entries) {
-  if (!active.layout || active.saving || !isLayout(entries)) return;
+  if (!active.layout || active.saving) return;
+  if (!isLayout(entries)) {
+    postLayout(active, { type: 'atlas:layout-error', message: 'Не удалось сохранить раскладку: проверь карточки и попробуй ещё раз.' });
+    return;
+  }
   active.saving = true;
   try {
     const bytes = new TextEncoder().encode(JSON.stringify(entries, null, 2) + '\n');
