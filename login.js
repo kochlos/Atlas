@@ -114,6 +114,7 @@ async function loadRoster(token, saveToken) {
 
   open.disabled = true;
   status.textContent = 'Загружаем ростер…';
+  form.hidden = true;
 
   try {
     const response = await request(contents + 'hero-catalog.html', token, {
@@ -147,6 +148,7 @@ async function loadRoster(token, saveToken) {
   } finally {
     tokenInput.value = '';
     open.disabled = false;
+    form.hidden = false;
   }
 }
 
