@@ -6,7 +6,6 @@ const remember = document.querySelector('#remember');
 const open = document.querySelector('#open');
 const status = document.querySelector('#status');
 const roster = document.querySelector('#roster');
-const logout = document.querySelector('#logout');
 
 function forgetToken() {
   localStorage.removeItem(storageKey);
@@ -52,7 +51,6 @@ async function loadRoster(token, saveToken) {
 
     roster.srcdoc = html;
     roster.hidden = false;
-    logout.hidden = false;
     form.closest('main').hidden = true;
     status.textContent = '';
   } catch {
@@ -69,11 +67,11 @@ form.addEventListener('submit', event => {
   if (token) void loadRoster(token, remember.checked);
 });
 
-logout.addEventListener('click', () => {
+window.addEventListener('message', event => {
+  if (event.source !== roster.contentWindow || event.data !== 'atlas:logout') return;
   forgetToken();
   roster.removeAttribute('srcdoc');
   roster.hidden = true;
-  logout.hidden = true;
   remember.checked = false;
   form.closest('main').hidden = false;
   tokenInput.focus();
