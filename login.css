@@ -48,6 +48,17 @@ form { display: grid; gap: 12px; }
   font: inherit;
 }
 #token::placeholder { color: #B8D0DE; opacity: 1; }
+#token[aria-invalid="true"] { border-color: #ff9b9b; }
+.field-error {
+  width: fit-content;
+  margin-top: 6px;
+  padding: 4px 8px;
+  border: 1px solid #a85861;
+  border-radius: 6px;
+  background: #422630;
+  color: #ffb3b3;
+  font-size: 13px;
+}
 .remember { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 #remember {
   appearance: none;

@@ -4,6 +4,7 @@ const layoutEndpoint = contents + 'roster-layout.json';
 const layoutRarities = new Set(['Обычный', 'Необычный', 'Редкий', 'Эпический', 'Легендарный']);
 const form = document.querySelector('#login');
 const tokenInput = document.querySelector('#token');
+const tokenRequired = document.querySelector('#token-required');
 const remember = document.querySelector('#remember');
 const open = document.querySelector('#open');
 const status = document.querySelector('#status');
@@ -113,7 +114,7 @@ async function loadRoster(token, saveToken) {
   }
 
   open.disabled = true;
-  status.textContent = 'Загружаем ростер…';
+  status.textContent = 'Собираем героев…';
   form.hidden = true;
 
   try {
@@ -155,7 +156,18 @@ async function loadRoster(token, saveToken) {
 form.addEventListener('submit', event => {
   event.preventDefault();
   const token = tokenInput.value.trim();
-  if (token) void loadRoster(token, remember.checked);
+  if (!token) {
+    tokenInput.setAttribute('aria-invalid', 'true');
+    tokenRequired.hidden = false;
+    tokenInput.focus();
+    return;
+  }
+  void loadRoster(token, remember.checked);
+});
+
+tokenInput.addEventListener('input', () => {
+  tokenInput.removeAttribute('aria-invalid');
+  tokenRequired.hidden = true;
 });
 
 window.addEventListener('message', event => {
