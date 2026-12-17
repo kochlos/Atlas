@@ -2,7 +2,7 @@ const storageKey = 'kochlos.atlas.read-token';
 const repository = 'https://api.github.com/repos/kochlos/atlas-data';
 const contents = repository + '/contents/';
 const layoutEndpoint = contents + 'roster-layout.json';
-const layoutColumns = new Set(['Обычный', 'Необычный', 'Редкий', 'Эпический', 'Легендарный', 'Зомби']);
+const layoutColumns = new Set(['Обычный', 'Необычный', 'Редкий', 'Эпический', 'Легендарный', 'Зомби', 'Боссы']);
 const form = document.querySelector('#login');
 const tokenInput = document.querySelector('#token');
 const tokenRequired = document.querySelector('#token-required');
@@ -15,7 +15,8 @@ let session = null;
 function isLayout(entries) {
   return Array.isArray(entries) && entries.length <= 500 && entries.every(entry =>
     Array.isArray(entry) && entry.length === 2 &&
-    typeof entry[0] === 'string' && /^(?:unit_[a-z0-9_]{1,100}|design:[^\x00-\x1f\x7f]{1,200})$/u.test(entry[0]) &&
+    typeof entry[0] === 'string' && /^(?:(?:unit|boss)_[a-z0-9_]{1,100}|design:[^\x00-\x1f\x7f]{1,200})$/u.test(entry[0]) &&
+    entry[0].startsWith('boss_') === (entry[1] === 'Боссы') &&
     layoutColumns.has(entry[1])
   ) && new Set(entries.map(([id]) => id)).size === entries.length;
 }
